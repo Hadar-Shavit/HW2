@@ -5,7 +5,7 @@ import il.ac.tau.cs.software1.framework.*;
 
 public abstract class GameObject {
 	
-	protected TransformComponent transformComponent = new TransformComponent();
+	public TransformComponent transformComponent = new TransformComponent();
 	protected VelocityComponent velocityComponent = new VelocityComponent();
 	protected ImageComponent imageComponent = null;
 	
