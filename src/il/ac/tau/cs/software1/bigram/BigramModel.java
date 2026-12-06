@@ -149,10 +149,11 @@ public class BigramModel {
 
             int len = this.mVocabulary.length;
             vocWriter.write(len + " words");
+            vocWriter.newLine();
 
             for(int i = 0; i < len; i++)
             {
-                vocWriter.write(i + " " + this.mVocabulary[i]);
+                vocWriter.write(i + "," + this.mVocabulary[i]);
                 vocWriter.newLine();
             }
 
@@ -199,6 +200,7 @@ public class BigramModel {
                 int ind = Integer.parseInt(currLine.substring(0, commaind));
                 String word = currLine.substring(commaind + 1);
                 this.mVocabulary[ind] = word;
+                currLine = vocabReader.readLine();
             }
 
             currLine = countsReader.readLine();
@@ -209,6 +211,7 @@ public class BigramModel {
                 int j = Integer.parseInt(parts[1]);
                 int count = Integer.parseInt(parts[2]);
                 this.mBigramCounts[i][j] = count;
+                currLine = countsReader.readLine();
             }
         }
     }
