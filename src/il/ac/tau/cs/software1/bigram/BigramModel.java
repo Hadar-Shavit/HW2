@@ -1,15 +1,12 @@
 package il.ac.tau.cs.software1.bigram;
 
 import java.io.BufferedReader;
-import java.io.IOException;
-import java.lang.annotation.ElementType;
-import java.nio.Buffer;
-import java.util.Locale;
-
+import java.io.BufferedWriter;
 import java.io.FileReader;
-import java.io.BufferedReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.Arrays;
-
+import java.util.Locale;
 
 
 public class BigramModel {
@@ -191,23 +188,23 @@ public class BigramModel {
             int size = Integer.parseInt(firstline.split(" ")[0]);
 
             this.mVocabulary = new String[size];
-            this.mBigramCounts = new String[size][size];
+            this.mBigramCounts = new int[size][size];
 
 
             String currLine = vocabReader.readLine();
             while(currLine != null)
             {
-                int commaind = line.indexOf(",");
+                int commaind = currLine.indexOf(",");
 
-                int ind = Integer.parseInt(line.substring(0, commaind));
-                String word = line.substring(commaind + 1);
+                int ind = Integer.parseInt(currLine.substring(0, commaind));
+                String word = currLine.substring(commaind + 1);
                 this.mVocabulary[ind] = word;
             }
 
             currLine = countsReader.readLine();
             while(currLine != null)
             {
-                String[] parts = line.split("[,:]");
+                String[] parts = currLine.split("[,:]");
                 int i = Integer.parseInt(parts[0]);
                 int j = Integer.parseInt(parts[1]);
                 int count = Integer.parseInt(parts[2]);
